@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ஆயுஷ் சுகாதார மற்றும் நல்-மையம் — சித்த மருத்துவ நிலையம், திருக்காடையூர்</title>
+<style>
+  :root{--green:#1d6b3a;--green-dark:#155631;--cream:#f6faf3;--text:#24352c;--muted:#5c6b63;--border:#dce8d5;--accent:#e07b2d;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Noto Sans Tamil','Segoe UI',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;}
+  header{background:var(--green);color:#fff;text-align:center;padding:1.25rem 1rem 1.5rem;}
+  header .emblem{width:86px;height:86px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto .6rem;}
+  header h1{font-size:clamp(1.25rem,4.6vw,1.9rem);font-weight:700;}
+  .controls{display:flex;justify-content:flex-end;padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:99;}
+  #langBtn{background:#fff;color:var(--green-dark);border:1px solid var(--green);border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.82rem;cursor:pointer;font-family:inherit;}
+  main{max-width:1040px;margin:0 auto;padding:1rem;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.25rem;}
+  @media(max-width:600px){.cards{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.25rem 1rem;text-align:center;box-shadow:0 2px 6px rgba(20,60,40,.05);}
+  .card .icon{width:56px;height:56px;border-radius:50%;background:#e8f4e2;color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;}
+  .card h2{font-size:1.1rem;color:var(--green-dark);}
+  .card .big{font-size:1.35rem;font-weight:700;color:var(--text);margin-top:.35rem;}
+  .card .label{font-size:.82rem;color:var(--muted);margin-top:.35rem;}
+  .card p.note{font-size:.9rem;color:var(--green-dark);}
+  nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:1.25rem;}
+  nav a{font-size:.74rem;text-decoration:none;color:var(--green-dark);background:#e8f4e2;border:1px solid #cde3d7;padding:.34rem .7rem;border-radius:999px;transition:.2s;}
+  nav a:hover{background:var(--green);color:#fff;}
+  .hero-map{text-align:center;margin-bottom:1.25rem;}
+  .map-link{display:inline-block;background:#e07b2d;color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:10px;font-weight:600;}
+  /* new card grid */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.25rem auto;max-width:1000px;padding:0 .25rem;}
+  @media(max-width:640px){.gallery{grid-template-columns:1fr;gap:1.1rem;}}
+  .gcard{background:#fff;border:1px solid #e2ebdf;border-radius:18px;overflow:hidden;box-shadow:0 2px 8px rgba(20,60,40,.06);cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;text-align:center;}
+  .gcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,60,40,.16);}
+  .gcard .thumb{position:relative;width:100%;aspect-ratio:16/10;background:#dfe9dc;overflow:hidden;}
+  .gcard .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+  .gcard:hover .thumb img{transform:scale(1.05);}
+  .gcard .thumb.empty::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,#e7efe4,#e7efe4 10px,#dfead7 10px,#dfead7 20px);}
+  .gcard .chip{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.62);color:#fff;font-size:.7rem;font-weight:600;padding:.3rem .65rem;border-radius:999px;letter-spacing:.02em;backdrop-filter:blur(3px);}
+  .gcard .body{padding:.95rem .85rem 1.15rem;}
+  .gcard h3{font-size:1.06rem;color:#173f26;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+  .gcard .count{font-size:.83rem;color:#6b7a70;margin-top:.4rem;}
+  /* category viewer modal */
+  .cmodal{position:fixed;inset:0;background:rgba(12,30,20,.9);z-index:900;display:none;flex-direction:column;padding:.75rem;}
+  .cmodal.open{display:flex;}
+  .cmodal header{background:transparent;color:#fff;padding:.6rem .75rem;border-bottom:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;align-items:center;gap:.75rem;text-align:left;}
+  .cmodal header h2{font-size:1.05rem;font-weight:700;}
+  .cmodal .close{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;width:38px;height:38px;font-size:1.4rem;cursor:pointer;line-height:1;flex:none;}
+  .cmodal .body{flex:1;overflow-y:auto;padding:.75rem;}
+  .cmodal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;}
+  .cmodal .grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;cursor:pointer;border:2px solid rgba(255,255,255,.18);transition:transform .2s;}
+  .cmodal .grid img:hover{transform:scale(1.03);}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:999;padding:1rem;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:92vw;max-height:86vh;border-radius:10px;}
+  .lightbox .close{position:absolute;top:1rem;right:1.25rem;color:#fff;font-size:2.1rem;cursor:pointer;background:none;border:none;line-height:1;}
+  footer{background:var(--green-dark);color:#e7f3ec;text-align:center;padding:1.25rem 1rem;font-size:.82rem;line-height:1.75;margin-top:2rem;}
+  footer a{color:#ffe08a;text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+<div class="emblem"><img src="logo.png" alt="Logo" style="width:98px;height:98px;object-fit:contain;"></div>
+  <h1 data-ta="ஆயுஷ் சுகாதார நல்-மையம்" data-en="AYUSH Health & Wellness Centre">ஆயுஷ் சுகாதார மற்றும் நல்-மையம்</h1>
+</header>
+<div class="controls">
+  <button id="langBtn" aria-label="Change language">English</button>
+</div>
+<main>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1d6b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 9v11h7v-6h4v6h7V9z"/></svg>
+      </div>
+      <h2 data-ta="திறந்துள்ளது" data-en="Open">திறந்துள்ளது</h2>
+      <div class="big">9:00 AM – 4:00 PM</div>
+      <div class="label" data-ta="திங்கள் – சனி • அரசு விடுமுறை நாட்களில்" data-en="Mon – Sat • Closed on government holidays">திங்கள் – சனி • அரசு விடுமுறை நாட்களில்</div>
+    </div>
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1d6b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 1 6 6v4l2 3H4l2-3V9a6 6 0 0 1 6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+      </div>
+      <h2 data-ta="அறிவிப்புகள்" data-en="Announcements">அறிவிப்புகள்</h2>
+      <p class="note" data-ta="தற்போது அறிவிப்புகள் எதுவும் இல்லை." data-en="No announcements at this time.">தற்போது அறிவிப்புகள் எதுவும் இல்லை.</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#an" data-ta="AN கிளினிக்" data-en="AN Clinic">AN கிளினிக்</a>
+    <a href="#camp" data-ta="மருத்துவ முகாம்" data-en="Camps">மருத்துவ முகாம்</a>
+    <a href="#exhibition" data-ta="கண்காட்சி" data-en="Exhibition">கண்காட்சி</a>
+    <a href="#therapy" data-ta="வெளி சிகிச்சை" data-en="External therapy">வெளி சிகிச்சை</a>
+    <a href="#garden" data-ta="மூலிகை தோட்டம்" data-en="Herbal garden">மூலிகை தோட்டம்</a>
+    <a href="#nv" data-ta="NV குழந்தை பிரிவு" data-en="Nv kid distribution">NV குழந்தை பிரிவு</a>
+    <a href="#op" data-ta="OP செயல்கள்" data-en="OP Activities">OP செயல்கள்</a>
+    <a href="#outreach" data-ta="வெளியூர் திட்டம்" data-en="Outreach">வெளியூர் திட்டம்</a>
+    <a href="#phc" data-ta="PHC உள் தோற்றம்" data-en="PHC Interior">PHC உள் தோற்றம்</a>
+    <a href="#shp" data-ta="பள்ளி சுகாதாரம்" data-en="School health">பள்ளி சுகாதாரம்</a>
+    <a href="#signage" data-ta="அடையாளம் & கட்டிடம்" data-en="Signage & building">அடையாளம் & கட்டிடம்</a>
+    <a href="#varamam" data-ta="வர்மம்" data-en="Varmam">வர்மம்</a>
+    <a href="#yoga" data-ta="யோகா" data-en="Yoga session">யோகா</a>
+  </nav>
+  <div class="hero-map">
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=11.0772,79.8014" target="_blank" rel="noopener">📍 <span data-ta="வரைபடம் — திருக்காடையூர்" data-en="Map — Thirukadaiyur">வரைபடம் — திருக்காடையூர்</span></a>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<footer>
+  <span data-ta="ஆயுஷ் சுகாதார மற்றும் நல்-மையம் — சித்த மருத்துவ நிலையம்" data-en="AYUSH Health & Wellness Centre — Siddhar Medicinal Centre">ஆயுஷ் சுகாதார மற்றும் நல்-மையம் — சித்த மருத்துவ நிலையம்</span><br>
+  <span data-ta="திருக்காடையூர், மயிலாடுதுறை மாவட்டம், தமிழ்நாடு — 609311" data-en="Thirukadaiyur, Mayiladuthurai District, Tamil Nadu — 609311">திருக்காடையூர், மயிலாடுதுறை மாவட்டம், தமிழ்நாடு — 609311</span><br>
+  📍 <a href="https://www.google.com/maps/search/?api=1&query=11.0772,79.8014" target="_blank" rel="noopener">Google Maps</a>
+</footer>
+
+<div class="cmodal" id="cmodal">
+  <header>
+    <h2 id="cmodalTitle"></h2>
+    <button class="close" aria-label="Close">×</button>
+  </header>
+  <div class="body"><div class="grid" id="cmodalGrid"></div></div>
+</div>
+<div class="lightbox" id="lightbox"><button class="close" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""></div>
+
+<script>
+const DATA = [
+  {id:'an',         emoji:'🩺', count:3,  images:['an1.jpeg','an2.jpeg','an3.jpeg'],          ta:'AN கிளினிக்', en:'AN Clinic'},
+  {id:'camp',       emoji:'⛺', count:2,  images:['c2.jpeg','c1.jpeg'],                          ta:'மருத்துவ முகாம்', en:'Camps'},
+  {id:'exhibition', emoji:'🖼️', count:2,  images:['e2.jpeg','e1.jpeg'],                          ta:'கண்காட்சி', en:'Exhibition'},
+  {id:'therapy',    emoji:'🌿', count:1,  images:['et1.jpeg'],                                   ta:'வெளி சிகிச்சை', en:'External therapy'},
+  {id:'garden',     emoji:'🌱', count:11, images:['hg1.jpeg','hg2.jpeg','hg3.jpeg','hg4.jpeg','hg5.jpeg','hg6.jpeg','hg7.jpeg','hg8.jpeg','hg9.jpeg','hg10.jpeg','hg11.jpeg'], ta:'மூலிகை தோட்டம்', en:'Herbal garden'},
+  {id:'nv',         emoji:'👶', count:1,  images:['nv1.jpeg'],                                   ta:'NV குழந்தை பிரிவு', en:'Nv kid distribution'},
+  {id:'op',         emoji:'📋', count:6,  images:['op1.jpeg','op2.jpeg','op3.jpeg','op4.jpeg','op5.jpeg','op6.jpeg'], ta:'OP செயல்கள்', en:'OP Activities'},
+  {id:'outreach',   emoji:'🚐', count:4,  images:['otp1.jpeg','otp2.jpeg','otp3.jpeg','otp4.jpeg'], ta:'வெளியூர் திட்டம்', en:'Outreach program'},
+  {id:'phc',        emoji:'🏥', count:8,  images:['phc1.jpeg','phc2.jpeg','phc3.jpeg','phc4.jpeg','phc5.jpeg','phc6.jpeg','phc7.jpeg','phc8.jpeg'], ta:'PHC உள் தோற்றம்', en:'PHC Interior'},
+  {id:'shp',        emoji:'🏫', count:4,  images:['s1.jpeg','s2.jpeg','s3.jpeg','s4.jpeg'],       ta:'பள்ளி சுகாதாரம்', en:'School health program'},
+  {id:'signage',    emoji:'🏗️', count:2,  images:['sb1.jpeg','sb2.jpeg'],                         ta:'அடையாளம் & கட்டிடம்', en:'Signage board & building'},
+  {id:'varamam',    emoji:'💆', count:8,  images:['v1.jpeg','v2.jpeg','v3.jpeg','v4.jpeg','v5.jpeg','v6.jpeg','v7.jpeg','v8.jpeg'], ta:'வர்மம்', en:'Varmam'},
+  {id:'yoga',       emoji:'🧘', count:7,  images:['y1.jpeg','y2.jpeg','y3.jpeg','y4.jpeg','y5.jpeg','y6.jpeg','y7.jpeg'], ta:'யோகா', en:'Yoga session'}
+];
+
+const gallery = document.getElementById('gallery');
+DATA.forEach(cat=>{
+  const card = document.createElement('div');
+  card.className = 'gcard';
+  card.id = cat.id;
+  const tamilCount = cat.count + ' புகைப்படங்கள்';
+  const englishCount = cat.count + (cat.count===1?' photo':' photos');
+  card.innerHTML = `
+    <div class="thumb" id="thumb-${cat.id}">
+      <img src="${cat.images[0]}" alt="${cat.en}" onerror="this.closest('.thumb').classList.add('empty')">
+      <span class="chip" data-ta="${cat.emoji} ${tamilCount}" data-en="${cat.emoji} ${englishCount}">${cat.emoji} ${tamilCount}</span>
+    </div>
+    <div class="body">
+      <h3><span>${cat.emoji}</span> <span data-ta="${cat.ta}" data-en="${cat.en}">${cat.ta}</span></h3>
+      <div class="count" data-ta="${tamilCount}" data-en="${englishCount}">${tamilCount}</div>
+    </div>`;
+  card.addEventListener('click', ()=> openCategory(cat));
+  gallery.appendChild(card);
+});
+
+const cmodal = document.getElementById('cmodal');
+const cmodalTitle = document.getElementById('cmodalTitle');
+const cmodalGrid = document.getElementById('cmodalGrid');
+
+function openCategory(cat){
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'ta';
+  const suffix = cat.count===1 ? (lang==='en'?' photo':' புகைப்படம்') : (lang==='en'?' photos':' புகைப்படங்கள்');
+  cmodalTitle.textContent = (lang==='en'?cat.en:cat.ta) + ' (' + cat.count + suffix + ')';
+  cmodalGrid.innerHTML = '';
+  cat.images.forEach((src,i)=>{
+    const img = document.createElement('img');
+    img.src = src; img.alt = (lang==='en'?cat.en:cat.ta)+' '+(i+1);
+    img.onerror = ()=>{ img.style.display='none'; };
+    img.addEventListener('click', ()=>{ lbImg.src = img.src; lb.classList.add('open'); });
+    cmodalGrid.appendChild(img);
+  });
+  cmodal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCategory(){ cmodal.classList.remove('open'); document.body.style.overflow=''; }
+cmodal.querySelector('.close').addEventListener('click', closeCategory);
+cmodal.addEventListener('click', e=>{ if(e.target===cmodal) closeCategory(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeCategory(); lb.classList.remove('open'); } });
+
+const langBtn = document.getElementById('langBtn');
+const saved = localStorage.getItem('lang') || 'ta';
+function setLang(l){
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-ta]').forEach(el=>{ el.textContent = el.dataset[l]; });
+  langBtn.textContent = l === 'ta' ? 'English' : 'தமிழ்';
+  localStorage.setItem('lang', l);
+}
+langBtn.addEventListener('click', ()=> setLang(document.documentElement.lang === 'ta' ? 'en' : 'ta'));
+setLang(saved);
+
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+lb.addEventListener('click', e=>{ if(e.target===lb || e.target.classList.contains('close')) lb.classList.remove('open'); });
+</script>
+</body>
+</html>
